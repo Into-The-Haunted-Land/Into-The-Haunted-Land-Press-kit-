@@ -4,6 +4,8 @@ Static press kit for GitHub Pages.
 
 Open `index.html` locally or publish this repository with GitHub Pages from the repository root.
 
+The [Traditional Chinese game design Wiki](wiki/index.html) is served at `wiki/`. To update it, sync the GDD in the Unity project, then copy the contents of `Documentation/Wiki/dist/` into `wiki/`.
+
 Editable page text lives in language folders. Current Traditional Chinese content lives in `content/zh-TW/`:
 
 - `content/zh-TW/pitch.md`

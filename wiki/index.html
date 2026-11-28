@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta name="description" content="《詭域深行》的遊戲設計 Wiki，查閱完整玩法、物品、怪物、關卡、車輛升級與 NPC 對白。">
+  <title>詭域深行｜遊戲設計 Wiki</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="reader.css">
+  <script src="content.js" defer></script>
+  <script src="reader.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#page" id="skip">跳到主要內容</a>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="網站導覽">
+      <a class="brand" href="#/" aria-label="詭域深行 Wiki 首頁">
+        <img src="mark.svg" alt="" width="43" height="43">
+        <span><strong>詭域深行</strong><small>DESIGN WIKI</small></span>
+      </a>
+      <button class="close-nav icon-button" id="close-nav" aria-label="關閉導覽"></button>
+      <div class="side-scroll">
+        <nav id="primary-nav" aria-label="資料導覽"></nav>
+        <nav id="chapter-nav" aria-label="設計文件章節"></nav>
+      </div>
+      <div id="side-footer"></div>
+    </aside>
+    <button class="scrim" id="scrim" aria-label="關閉導覽" tabindex="-1"></button>
+    <div class="work-area">
+      <header class="topbar">
+        <button class="menu icon-button" aria-controls="sidebar" aria-expanded="false" aria-label="開啟導覽" id="menu"></button>
+        <nav class="crumb" aria-label="目前位置"><a href="#/" id="home-crumb">設計百科</a><span class="slash">/</span><span id="current-crumb">總覽</span></nav>
+        <button type="button" class="search-trigger" id="open-search" aria-haspopup="dialog"><span id="search-glass"></span><span>搜尋資料庫</span><kbd>/</kbd></button>
+      </header>
+      <main id="page" tabindex="-1"></main>
+    </div>
+  </div>
+  <dialog class="search-dialog" id="search-dialog" aria-label="全站搜尋">
+    <form id="search-form" role="search">
+      <span id="dialog-glass"></span>
+      <input type="search" id="search-query" placeholder="搜尋名稱、玩法或 NPC 對白…" aria-label="搜尋全站" autocomplete="off" maxlength="200">
+      <button type="button" id="close-search" class="icon-button" aria-label="關閉搜尋"></button>
+    </form>
+    <div class="search-suggestions" id="suggestions" aria-live="polite"></div>
+  </dialog>
+  <noscript>請啟用 JavaScript 以閱讀章節、查詢物品與使用站內搜尋。</noscript>
+</body>
+</html>
