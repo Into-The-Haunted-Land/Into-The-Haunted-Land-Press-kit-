@@ -12,10 +12,10 @@
     places: { title: "地點", chapter: "c11", unit: "處", columns: [], fields: [], sorts: [] },
     upgrades: {
       title: "車輛升級", chapter: "c8", unit: "項",
-      columns: [["slot", "部位"], ["price", "價格"], ["status", "狀態"]],
-      fields: [["slot", "安裝部位"], ["price", "價格"], ["status", "狀態"]],
+      columns: [["slot", "部位"], ["price", "價格"], ["status", "狀態"], ["purchaseSetting", "購買設定"]],
+      fields: [["slot", "安裝部位"], ["price", "價格"], ["status", "狀態"], ["purchaseSetting", "購買設定"]],
       sorts: [["price", "價格"]],
-      filters: [["status", "group", "狀態", "所有狀態"]]
+      filters: [["status", "group", "狀態", "所有狀態"], ["purchaseSetting", "purchase", "購買設定", "所有購買設定"]]
     },
     npcs: {
       title: "NPC", indexTitle: "NPC 索引", chapter: "c10", unit: "位",
@@ -290,8 +290,8 @@
     shell.setAttribute("aria-label", libraries[type].title + "資料表");
     const table = el("table", "wr-index-table");
     const header = table.createTHead().insertRow();
-    const columns = [["name", "名稱"], ...libraries[type].columns];
-    for (const [, label] of columns) {
+    const columns = libraries[type].columns.filter(([field]) => records(type).some(row => present(row[field])));
+    for (const [, label] of [["name", "名稱"], ...columns]) {
       const th = el("th", "", label);
       th.scope = "col";
       header.append(th);
@@ -303,7 +303,7 @@
       title.scope = "row";
       title.append(link(row.name, route(type, itemParams(state, { entry: row.name }))));
       tr.append(title);
-      for (const [field] of libraries[type].columns) tr.insertCell().textContent = fieldValue(row[field]);
+      for (const [field] of columns) tr.insertCell().textContent = fieldValue(row[field]);
     }
     shell.append(table);
     parent.append(shell);
@@ -417,7 +417,7 @@
       return;
     }
     const params = paramsFromPage(query);
-    const filters = info.filters || [];
+    const filters = (info.filters || []).filter(([field]) => records(type).some(row => present(row[field])));
     const state = {
       q: params.get("q") || "", sort: params.get("sort") || "original",
       filters: Object.fromEntries(filters.map(([, key]) => [key, params.get(key) || ""]))
@@ -491,7 +491,7 @@
     for (const [type, info] of Object.entries(libraries)) {
       for (const row of records(type)) {
         entries.push({
-          type, title: row.name, text: [row.description, row.notes, row.slot, row.status, row.role, row.place, row.service, row.dialogue].filter(present).join(" "),
+          type, title: row.name, text: [row.description, row.notes, row.slot, row.status, row.purchaseSetting, row.role, row.place, row.service, row.dialogue].filter(present).join(" "),
           context: info.title, href: route(type, { entry: row.name })
         });
       }
